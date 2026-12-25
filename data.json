@@ -1,0 +1,2471 @@
+[
+  {
+    "id": "slide-1798201477898-0-uqjr",
+    "order": 0,
+    "title": "Nerve Trunk(H&E)",
+    "image": "images/slide_1.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477901-1-td23",
+    "order": 1,
+    "title": "Nerve Trunk(H&E)",
+    "image": "images/slide_2.jpg",
+    "mastered": false,
+    "titleRevealed": true,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201494839-4n2f",
+        "x": 47.61,
+        "y": 3.22,
+        "w": 25.44,
+        "h": 4.93,
+        "label": "",
+        "revealed": true,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201495939-8fa7",
+        "x": 57.09,
+        "y": 9.29,
+        "w": 25.8,
+        "h": 5.78,
+        "label": "",
+        "revealed": true,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201496972-hbie",
+        "x": 63.48,
+        "y": 17.26,
+        "w": 28.99,
+        "h": 5.03,
+        "label": "",
+        "revealed": true,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477904-2-a7sr",
+    "order": 2,
+    "title": "Nerve Trunk(H&E)",
+    "image": "images/slide_3.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201499339-v19t",
+        "x": 71.28,
+        "y": 60,
+        "w": 16.13,
+        "h": 10.5,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201500521-ilwe",
+        "x": 46.63,
+        "y": 48.71,
+        "w": 19.24,
+        "h": 4.73,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201501339-disx",
+        "x": 47.7,
+        "y": 32.17,
+        "w": 17.55,
+        "h": 5.78,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201502338-3elz",
+        "x": 68.44,
+        "y": 0,
+        "w": 31.56,
+        "h": 16.94,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201503656-8yza",
+        "x": 9.22,
+        "y": 4.73,
+        "w": 16.93,
+        "h": 5.91,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201504622-x8b1",
+        "x": 19.41,
+        "y": 45.43,
+        "w": 13.48,
+        "h": 8.4,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201505555-dw3h",
+        "x": 3.9,
+        "y": 54.75,
+        "w": 19.95,
+        "h": 5.38,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477905-3-5nuj",
+    "order": 3,
+    "title": "Nerve Trunk(H&E)",
+    "image": "images/slide_4.jpg",
+    "mastered": false,
+    "titleRevealed": true,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201516807-0xsg",
+        "x": 71.81,
+        "y": 30.88,
+        "w": 14.45,
+        "h": 7.97,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201518756-6vuy",
+        "x": 34.84,
+        "y": 89.69,
+        "w": 14.01,
+        "h": 5.31,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477907-4-5upr",
+    "order": 4,
+    "title": "Nerve Trunk(H&E)",
+    "image": "images/slide_5.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201521641-777c",
+        "x": 69.86,
+        "y": 76.34,
+        "w": 19.15,
+        "h": 6.22,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201522688-dyl6",
+        "x": 45.12,
+        "y": 59.83,
+        "w": 12.68,
+        "h": 6.93,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201523607-frc5",
+        "x": 21.01,
+        "y": 59.22,
+        "w": 12.41,
+        "h": 8.56,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201524621-tgi5",
+        "x": 5.23,
+        "y": 40.87,
+        "w": 18.44,
+        "h": 8.77,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201525705-vjbx",
+        "x": 10.37,
+        "y": 18.96,
+        "w": 17.46,
+        "h": 8.87,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477909-5-04b6",
+    "order": 5,
+    "title": "Nerve Trunk(osmic acid)",
+    "image": "images/slide_6.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201538557-r6ca",
+        "x": 11.7,
+        "y": 7.87,
+        "w": 13.12,
+        "h": 7.42,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201541073-afz2",
+        "x": 0,
+        "y": 10.8,
+        "w": 11.79,
+        "h": 9.67,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477910-6-2j4w",
+    "order": 6,
+    "title": "Nerve Trunk(osmic acid)",
+    "image": "images/slide_7.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201606507-6q21",
+        "x": 3.46,
+        "y": 5.48,
+        "w": 20.83,
+        "h": 9.47,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201608371-t7p4",
+        "x": 2.84,
+        "y": 78.89,
+        "w": 24.91,
+        "h": 8.6,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201609673-9azc",
+        "x": 2.48,
+        "y": 89.48,
+        "w": 26.15,
+        "h": 8.97,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201610906-nchh",
+        "x": 85.11,
+        "y": 0,
+        "w": 14.89,
+        "h": 12.96,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477912-7-1anw",
+    "order": 7,
+    "title": "Spinal (sensory) ganglia(H&E)",
+    "image": "images/slide_8.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201623057-729o",
+        "x": 76.95,
+        "y": 34.04,
+        "w": 21.54,
+        "h": 11.3,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201624140-t302",
+        "x": 72.25,
+        "y": 21,
+        "w": 17.38,
+        "h": 8.69,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201625090-57sy",
+        "x": 67.91,
+        "y": 9.71,
+        "w": 14.27,
+        "h": 10,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201628658-v3hx",
+        "x": 66.67,
+        "y": 0,
+        "w": 33.33,
+        "h": 8.11,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477914-8-xjht",
+    "order": 8,
+    "title": "Spinal (sensory) ganglia(H&E)",
+    "image": "images/slide_9.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201660091-2mrg",
+        "x": 33.51,
+        "y": 21.42,
+        "w": 16.67,
+        "h": 14.58,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201662641-uxcb",
+        "x": 59.49,
+        "y": 0,
+        "w": 30.76,
+        "h": 5.26,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201664607-3w8e",
+        "x": 71.1,
+        "y": 7.75,
+        "w": 28.9,
+        "h": 13.27,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201666124-hlzz",
+        "x": 1.24,
+        "y": 31.4,
+        "w": 22.07,
+        "h": 12.22,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477916-9-oxr7",
+    "order": 9,
+    "title": "Spinal (sensory) ganglia(H&E)",
+    "image": "images/slide_10.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477918-10-nmi0",
+    "order": 10,
+    "title": "Spinal (sensory) ganglia(H&E)",
+    "image": "images/slide_11.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477920-11-fa9e",
+    "order": 11,
+    "title": "Spinal (sensory) ganglia(silver stain)",
+    "image": "images/slide_12.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477922-12-vocz",
+    "order": 12,
+    "title": "Symapathetic ganglion",
+    "image": "images/slide_13.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201713275-dgeh",
+        "x": 32.18,
+        "y": 38.24,
+        "w": 19.06,
+        "h": 11.19,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201714876-9qbs",
+        "x": 29.34,
+        "y": 3.57,
+        "w": 12.06,
+        "h": 12.91,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201715875-odj3",
+        "x": 57.71,
+        "y": 0,
+        "w": 42.29,
+        "h": 7.87,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477924-13-g2kb",
+    "order": 13,
+    "title": "Symapathetic ganglion",
+    "image": "images/slide_14.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201718575-rnku",
+        "x": 30.67,
+        "y": 5.24,
+        "w": 21.99,
+        "h": 12.73,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201720260-xj9k",
+        "x": 49.73,
+        "y": 31.19,
+        "w": 17.02,
+        "h": 12.35,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201722409-0oci",
+        "x": 85.82,
+        "y": 21.33,
+        "w": 14.18,
+        "h": 9.86,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477926-14-xypb",
+    "order": 14,
+    "title": "Symapathetic ganglion (Silver stain)",
+    "image": "images/slide_15.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477928-15-rhdw",
+    "order": 15,
+    "title": "Spinal (sensory) ganglia (H&E)",
+    "image": "images/slide_16.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201748493-52tk",
+        "x": 33.6,
+        "y": 23.04,
+        "w": 13.92,
+        "h": 11.99,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201754093-sjde",
+        "x": 68.97,
+        "y": 8.31,
+        "w": 29.7,
+        "h": 12.62,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201755493-3e48",
+        "x": 0,
+        "y": 32.72,
+        "w": 19.68,
+        "h": 10.1,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201758359-3lkf",
+        "x": 64.36,
+        "y": 0,
+        "w": 26.15,
+        "h": 6.94,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477929-16-38jv",
+    "order": 16,
+    "title": "Symapathetic ganglion (H&E)",
+    "image": "images/slide_17.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201826794-7atq",
+        "x": 50.18,
+        "y": 32.01,
+        "w": 17.46,
+        "h": 8,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201828778-3goo",
+        "x": 87.68,
+        "y": 19.84,
+        "w": 12.32,
+        "h": 7.78,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201830178-poq6",
+        "x": 28.81,
+        "y": 2.48,
+        "w": 23.23,
+        "h": 14.77,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477931-17-ayld",
+    "order": 17,
+    "title": "Cerebellum (H&E)",
+    "image": "images/slide_18.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477933-18-g38p",
+    "order": 18,
+    "title": "Cerebellum (H&E)",
+    "image": "images/slide_19.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201858696-6i92",
+        "x": 57.27,
+        "y": 56.06,
+        "w": 13.48,
+        "h": 12.84,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201861278-oum0",
+        "x": 72.7,
+        "y": 0,
+        "w": 27.3,
+        "h": 3.94,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201863062-nyc5",
+        "x": 28.55,
+        "y": 2.42,
+        "w": 23.23,
+        "h": 10.93,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201864045-it0o",
+        "x": 0.89,
+        "y": 9.92,
+        "w": 15.78,
+        "h": 10.42,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477935-19-42n9",
+    "order": 19,
+    "title": "Cerebellum (H&E)",
+    "image": "images/slide_20.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201866411-tmf4",
+        "x": 38.83,
+        "y": 49.91,
+        "w": 25.35,
+        "h": 14.09,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201867229-tkzc",
+        "x": 45.66,
+        "y": 78.87,
+        "w": 23.94,
+        "h": 12.15,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201868878-kgt8",
+        "x": 83.51,
+        "y": 15.64,
+        "w": 16.49,
+        "h": 12.54,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201870479-8ow6",
+        "x": 73.67,
+        "y": 0,
+        "w": 26.33,
+        "h": 6.98,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477936-20-ea1j",
+    "order": 20,
+    "title": "Cerebellum (H&E)",
+    "image": "images/slide_21.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201875112-f67i",
+        "x": 38.21,
+        "y": 69.45,
+        "w": 17.38,
+        "h": 11.03,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201876845-d227",
+        "x": 0,
+        "y": 24.31,
+        "w": 20.57,
+        "h": 10.92,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201878129-ytlc",
+        "x": 13.12,
+        "y": 11.37,
+        "w": 20.04,
+        "h": 9.57,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201879145-j1p5",
+        "x": 19.24,
+        "y": 0.23,
+        "w": 23.05,
+        "h": 9.34,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477938-21-mith",
+    "order": 21,
+    "title": "Cerebellum (H&E)",
+    "image": "images/slide_22.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201885363-fxtx",
+        "x": 51.86,
+        "y": 31.7,
+        "w": 20.04,
+        "h": 14.52,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201886550-xgqg",
+        "x": 42.73,
+        "y": 52.03,
+        "w": 27.13,
+        "h": 7.2,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201887496-3mb0",
+        "x": 55.94,
+        "y": 90.8,
+        "w": 25.27,
+        "h": 9.2,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477940-22-8ozv",
+    "order": 22,
+    "title": "Cerebellum (H&E)",
+    "image": "images/slide_23.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201889896-sawc",
+        "x": 43.09,
+        "y": 17.04,
+        "w": 44.24,
+        "h": 7.83,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201891013-xptj",
+        "x": 42.38,
+        "y": 45.7,
+        "w": 35.46,
+        "h": 6.31,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201892662-9gxq",
+        "x": 6.12,
+        "y": 7.07,
+        "w": 27.04,
+        "h": 6.06,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201893962-a500",
+        "x": 7.89,
+        "y": 82.56,
+        "w": 27.84,
+        "h": 10.6,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477942-23-9o8v",
+    "order": 23,
+    "title": "Cerebrum (H&E)",
+    "image": "images/slide_24.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201940543-f8nt",
+        "x": 37.94,
+        "y": 7.17,
+        "w": 14.01,
+        "h": 6.49,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201941627-3y9q",
+        "x": 20.57,
+        "y": 7.17,
+        "w": 13.21,
+        "h": 6.29,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201942726-7kxz",
+        "x": 78.28,
+        "y": 0.1,
+        "w": 21.72,
+        "h": 9.78,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201943860-xpka",
+        "x": 27.48,
+        "y": 61.1,
+        "w": 11.17,
+        "h": 9,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201944960-vupe",
+        "x": 19.41,
+        "y": 75.62,
+        "w": 16.05,
+        "h": 10.17,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477943-24-gdrz",
+    "order": 24,
+    "title": "Spinal cord ( cervical )",
+    "image": "images/slide_25.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477944-25-zzza",
+    "order": 25,
+    "title": "Spinal cord ( cervical )",
+    "image": "images/slide_26.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201978494-2o48",
+        "x": 73.23,
+        "y": 17.9,
+        "w": 23.85,
+        "h": 7.95,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201979810-joo4",
+        "x": 70.3,
+        "y": 54.48,
+        "w": 28.46,
+        "h": 4.9,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201983480-879i",
+        "x": 12.5,
+        "y": 75.69,
+        "w": 39.45,
+        "h": 9.54,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201984844-umz5",
+        "x": 35.73,
+        "y": 30.62,
+        "w": 28.28,
+        "h": 8.09,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201986110-ypr1",
+        "x": 5.05,
+        "y": 32.88,
+        "w": 28.46,
+        "h": 6.89,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477946-26-6m1c",
+    "order": 26,
+    "title": "Spinal cord ( cervical )",
+    "image": "images/slide_27.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798201989477-9vqq",
+        "x": 38.3,
+        "y": 22.4,
+        "w": 34.4,
+        "h": 10.03,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201991461-w0bs",
+        "x": 47.78,
+        "y": 73.52,
+        "w": 43.79,
+        "h": 7.97,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201993678-mw0j",
+        "x": 13.92,
+        "y": 61.16,
+        "w": 31.83,
+        "h": 8.25,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798201995844-dul2",
+        "x": 14.1,
+        "y": 30.37,
+        "w": 27.66,
+        "h": 8.11,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477948-27-niio",
+    "order": 27,
+    "title": "Spinal cord ( Thoracic )",
+    "image": "images/slide_28.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477951-28-kmp8",
+    "order": 28,
+    "title": "Spinal cord ( Lumber )",
+    "image": "images/slide_29.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477953-29-hgx8",
+    "order": 29,
+    "title": "Clossed medulla lower level (motor decussation)",
+    "image": "images/slide_30.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477955-30-nqyw",
+    "order": 30,
+    "title": "Clossed medulla lower level (motor decussation)",
+    "image": "images/slide_31.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202073562-s5qs",
+        "x": 53.99,
+        "y": 6.55,
+        "w": 18.71,
+        "h": 10.43,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202074479-iqr8",
+        "x": 24.02,
+        "y": 38.08,
+        "w": 22.96,
+        "h": 9.7,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202075446-nnt4",
+        "x": 11.52,
+        "y": 69.6,
+        "w": 27.39,
+        "h": 10.06,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202076363-3icm",
+        "x": 7.98,
+        "y": 7.64,
+        "w": 20.48,
+        "h": 11.16,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477958-31-b1xy",
+    "order": 31,
+    "title": "Clossed medulla lower level (motor decussation)",
+    "image": "images/slide_32.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202082063-issj",
+        "x": 56.56,
+        "y": 61.61,
+        "w": 20.12,
+        "h": 12.22,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202082979-wmiz",
+        "x": 19.06,
+        "y": 69.29,
+        "w": 26.42,
+        "h": 10.58,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202083896-z81r",
+        "x": 20.74,
+        "y": 40.57,
+        "w": 24.2,
+        "h": 9.32,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202085196-vomf",
+        "x": 52.57,
+        "y": 20.41,
+        "w": 25.35,
+        "h": 7.31,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202086479-sl6n",
+        "x": 5.41,
+        "y": 0.13,
+        "w": 28.01,
+        "h": 8.19,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477960-32-7go5",
+    "order": 32,
+    "title": "Clossed medulla upper level (sensory decussation)",
+    "image": "images/slide_33.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477962-33-smql",
+    "order": 33,
+    "title": "Clossed medulla upper level (sensory decussation)",
+    "image": "images/slide_34.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202123398-wq4c",
+        "x": 32.71,
+        "y": 7.55,
+        "w": 35.55,
+        "h": 9.63,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202124663-o7n1",
+        "x": 5.67,
+        "y": 48.35,
+        "w": 51.06,
+        "h": 8.97,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202125947-df3g",
+        "x": 10.99,
+        "y": 82.44,
+        "w": 34.22,
+        "h": 9.82,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202126997-itwh",
+        "x": 60.64,
+        "y": 68.93,
+        "w": 38.83,
+        "h": 9.44,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477963-34-n078",
+    "order": 34,
+    "title": "Clossed medulla upper level (sensory decussation)",
+    "image": "images/slide_35.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202162948-iqti",
+        "x": 47.16,
+        "y": 31.68,
+        "w": 47.25,
+        "h": 42.91,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477965-35-j2yn",
+    "order": 35,
+    "title": "",
+    "image": "images/slide_36.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202191183-9581",
+        "x": 0.62,
+        "y": 80.31,
+        "w": 99.38,
+        "h": 18.79,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477967-36-bvek",
+    "order": 36,
+    "title": "",
+    "image": "images/slide_37.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202197399-ri0k",
+        "x": 5.85,
+        "y": 80.6,
+        "w": 94.15,
+        "h": 19.4,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477969-37-71hb",
+    "order": 37,
+    "title": "",
+    "image": "images/slide_38.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202200715-3rlr",
+        "x": 6.65,
+        "y": 87.77,
+        "w": 84.75,
+        "h": 10.57,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477971-38-5j6n",
+    "order": 38,
+    "title": "Lower level of pons (level of facial colliculus)",
+    "image": "images/slide_39.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477973-39-gtto",
+    "order": 39,
+    "title": "Upper level of pons (level of facial lemnisci)",
+    "image": "images/slide_40.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202241016-8ajk",
+        "x": 41.84,
+        "y": 0,
+        "w": 18.88,
+        "h": 15.58,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202242699-xo3i",
+        "x": 67.2,
+        "y": 6.18,
+        "w": 5.94,
+        "h": 18,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202243900-aapa",
+        "x": 28.01,
+        "y": 6.18,
+        "w": 8.16,
+        "h": 18.67,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202245266-iqcy",
+        "x": 5.85,
+        "y": 43.52,
+        "w": 23.05,
+        "h": 5.78,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202246716-ew2t",
+        "x": 35.9,
+        "y": 35.6,
+        "w": 32.62,
+        "h": 8.73,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202248150-x1s4",
+        "x": 60.02,
+        "y": 24.18,
+        "w": 33.95,
+        "h": 10.75,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202249866-8905",
+        "x": 33.42,
+        "y": 53.73,
+        "w": 36.35,
+        "h": 6.72,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202251049-mpf0",
+        "x": 92.11,
+        "y": 56.02,
+        "w": 6.03,
+        "h": 19.75,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202252700-9bme",
+        "x": 2.93,
+        "y": 51.45,
+        "w": 4.43,
+        "h": 19.75,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477976-40-glr7",
+    "order": 40,
+    "title": "Superior level of midbrain ( level of superior colliculus)",
+    "image": "images/slide_41.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202287384-5aqw",
+        "x": 59.13,
+        "y": 57.35,
+        "w": 26.33,
+        "h": 4.44,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202288267-egp0",
+        "x": 60.37,
+        "y": 45.93,
+        "w": 14.45,
+        "h": 6.98,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202290750-ra8k",
+        "x": 28.81,
+        "y": 42,
+        "w": 17.55,
+        "h": 14.34,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202293367-ra9a",
+        "x": 68,
+        "y": 14.21,
+        "w": 29.88,
+        "h": 14.85,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202294434-iho0",
+        "x": 50.44,
+        "y": 0,
+        "w": 27.04,
+        "h": 12.94,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202296650-lh0g",
+        "x": 0,
+        "y": 8.88,
+        "w": 30.76,
+        "h": 10.02,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477978-41-52io",
+    "order": 41,
+    "title": "Inferior level of midbrain (level of inferior colliculus)",
+    "image": "images/slide_42.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202359585-ken2",
+        "x": 67.02,
+        "y": 12.13,
+        "w": 25.62,
+        "h": 6.19,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202360869-q8i2",
+        "x": 36.97,
+        "y": 51.01,
+        "w": 26.68,
+        "h": 9.75,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202362085-unmk",
+        "x": 2.75,
+        "y": 31.37,
+        "w": 38.48,
+        "h": 6.72,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202363152-qa0l",
+        "x": 8.16,
+        "y": 8.44,
+        "w": 31.65,
+        "h": 9.75,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202370185-aqnd",
+        "x": 66.76,
+        "y": 78.82,
+        "w": 13.65,
+        "h": 12.78,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202372069-q5tl",
+        "x": 75.53,
+        "y": 58.78,
+        "w": 17.55,
+        "h": 17,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477980-42-tti4",
+    "order": 42,
+    "title": "Cornea",
+    "image": "images/slide_43.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202396236-4gec",
+        "x": 75.18,
+        "y": 0,
+        "w": 24.82,
+        "h": 8.94,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202397369-x5li",
+        "x": 73.14,
+        "y": 40.22,
+        "w": 12.85,
+        "h": 13.8,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202398320-o5r2",
+        "x": 41.76,
+        "y": 52.57,
+        "w": 19.5,
+        "h": 7.62,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202401020-hjy3",
+        "x": 44.15,
+        "y": 77.55,
+        "w": 19.06,
+        "h": 10.78,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202402503-mgls",
+        "x": 17.73,
+        "y": 56.38,
+        "w": 16.31,
+        "h": 10.38,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202406920-64z5",
+        "x": 0.35,
+        "y": 53.36,
+        "w": 16.49,
+        "h": 9.86,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202409503-sndw",
+        "x": 1.15,
+        "y": 14.33,
+        "w": 25.09,
+        "h": 17.61,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477982-43-zvgj",
+    "order": 43,
+    "title": "Cornea",
+    "image": "images/slide_44.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202415753-vlcj",
+        "x": 67.73,
+        "y": 68.75,
+        "w": 25,
+        "h": 13.88,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202417203-eazh",
+        "x": 56.47,
+        "y": 93.98,
+        "w": 19.77,
+        "h": 6.02,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202418020-9o5w",
+        "x": 54.26,
+        "y": 38,
+        "w": 17.2,
+        "h": 15.14,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202419023-0t6z",
+        "x": 72.34,
+        "y": 16.08,
+        "w": 21.54,
+        "h": 12.77,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202419936-bqtr",
+        "x": 65.51,
+        "y": 0,
+        "w": 17.82,
+        "h": 4.57,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477985-44-7lic",
+    "order": 44,
+    "title": "Retina",
+    "image": "images/slide_45.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202440770-nrwr",
+        "x": 58.33,
+        "y": 19.48,
+        "w": 20.12,
+        "h": 5.79,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202441937-jopf",
+        "x": 58.87,
+        "y": 28.01,
+        "w": 22.96,
+        "h": 7.08,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202444437-nb05",
+        "x": 58.69,
+        "y": 40.24,
+        "w": 26.24,
+        "h": 9.01,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202445604-2etd",
+        "x": 58.07,
+        "y": 53.76,
+        "w": 24.82,
+        "h": 6.76,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202447304-wryw",
+        "x": 59.13,
+        "y": 63.42,
+        "w": 29.26,
+        "h": 11.11,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202449970-2ke6",
+        "x": 59.04,
+        "y": 72.75,
+        "w": 25.18,
+        "h": 7.24,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202451754-pkgq",
+        "x": 58.69,
+        "y": 79.51,
+        "w": 37.85,
+        "h": 6.76,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202455604-fplj",
+        "x": 59.13,
+        "y": 86.11,
+        "w": 35.64,
+        "h": 13.89,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202458921-7xwx",
+        "x": 58.6,
+        "y": 8.53,
+        "w": 17.55,
+        "h": 5.79,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202460971-vdlp",
+        "x": 58.6,
+        "y": 0.16,
+        "w": 15.87,
+        "h": 8.37,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477988-45-34oy",
+    "order": 45,
+    "title": "Retina",
+    "image": "images/slide_46.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477991-46-iqo8",
+    "order": 46,
+    "title": "Retina",
+    "image": "images/slide_47.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201477994-47-9pja",
+    "order": 47,
+    "title": "Retina",
+    "image": "images/slide_48.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202487089-hiq4",
+        "x": 13.83,
+        "y": 0,
+        "w": 13.12,
+        "h": 7.15,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202488222-yzwc",
+        "x": 54.34,
+        "y": 5.68,
+        "w": 22.25,
+        "h": 6.5,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202489221-myte",
+        "x": 54.17,
+        "y": 15.59,
+        "w": 25.62,
+        "h": 6.5,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202490354-ab4f",
+        "x": 53.19,
+        "y": 22.74,
+        "w": 28.55,
+        "h": 6.33,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202491255-v1rv",
+        "x": 53.99,
+        "y": 30.86,
+        "w": 25.44,
+        "h": 6.82,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202492171-z68o",
+        "x": 53.55,
+        "y": 38.66,
+        "w": 27.66,
+        "h": 6.17,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202493221-bf23",
+        "x": 53.99,
+        "y": 48.24,
+        "w": 25.09,
+        "h": 5.04,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202494122-e19f",
+        "x": 54.79,
+        "y": 57.82,
+        "w": 26.15,
+        "h": 12.34,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202494971-tc0o",
+        "x": 55.23,
+        "y": 69.52,
+        "w": 12.5,
+        "h": 10.23,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202495738-n6jj",
+        "x": 55.23,
+        "y": 85.27,
+        "w": 13.48,
+        "h": 6.66,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202496705-xxwz",
+        "x": 77.75,
+        "y": 84.63,
+        "w": 18.35,
+        "h": 15.37,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477996-48-qmb9",
+    "order": 48,
+    "title": "Retina",
+    "image": "images/slide_49.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202503238-da6v",
+        "x": 83.95,
+        "y": 0,
+        "w": 16.05,
+        "h": 7.65,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202505055-gqwz",
+        "x": 0.35,
+        "y": 21.34,
+        "w": 25.8,
+        "h": 7.92,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202506038-oi75",
+        "x": 3.72,
+        "y": 32.61,
+        "w": 18.35,
+        "h": 2.95,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202507105-tak6",
+        "x": 1.6,
+        "y": 35.7,
+        "w": 35.2,
+        "h": 5.23,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202509338-rryc",
+        "x": 0.18,
+        "y": 46.57,
+        "w": 21.37,
+        "h": 6.31,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202510522-q2i6",
+        "x": 2.75,
+        "y": 55.03,
+        "w": 28.37,
+        "h": 4.29,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202511939-xb79",
+        "x": 2.48,
+        "y": 60.4,
+        "w": 17.46,
+        "h": 6.84,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202513289-fhxv",
+        "x": 1.42,
+        "y": 68.98,
+        "w": 22.61,
+        "h": 7.25,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202516705-cfc5",
+        "x": 1.77,
+        "y": 76.5,
+        "w": 20.3,
+        "h": 4.7,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201477999-49-9dyu",
+    "order": 49,
+    "title": "Retina",
+    "image": "images/slide_50.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202528456-zkve",
+        "x": 44.06,
+        "y": 0,
+        "w": 23.4,
+        "h": 11.75,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202530325-d3p8",
+        "x": 14.18,
+        "y": 23.68,
+        "w": 19.15,
+        "h": 3.19,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202532089-7ks2",
+        "x": 10.9,
+        "y": 3.69,
+        "w": 26.42,
+        "h": 7.56,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202533322-j4yy",
+        "x": 65.34,
+        "y": 18.13,
+        "w": 34.66,
+        "h": 8.4,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202534256-9ijx",
+        "x": 65.25,
+        "y": 33.25,
+        "w": 34.49,
+        "h": 7.22,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202535755-wyye",
+        "x": 65.34,
+        "y": 42.65,
+        "w": 31.65,
+        "h": 7.22,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202537189-7d2s",
+        "x": 65.07,
+        "y": 55.41,
+        "w": 32.8,
+        "h": 5.71,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202538606-zm6z",
+        "x": 72.78,
+        "y": 69.01,
+        "w": 27.22,
+        "h": 6.04,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202541523-066k",
+        "x": 72.07,
+        "y": 75.89,
+        "w": 27.93,
+        "h": 4.87,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202542805-zt8o",
+        "x": 71.19,
+        "y": 81.6,
+        "w": 17.2,
+        "h": 3.53,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202544139-rb8s",
+        "x": 73.85,
+        "y": 86.81,
+        "w": 13.74,
+        "h": 5.54,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202545672-9po2",
+        "x": 12.15,
+        "y": 85.97,
+        "w": 21.54,
+        "h": 5.71,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202547306-1n7d",
+        "x": 4.34,
+        "y": 69.35,
+        "w": 37.59,
+        "h": 7.22,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201478002-50-8xam",
+    "order": 50,
+    "title": "Eye lid",
+    "image": "images/slide_51.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202554706-3pcq",
+        "x": 36.52,
+        "y": 0,
+        "w": 32.54,
+        "h": 11.09,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202561040-s83b",
+        "x": 39.54,
+        "y": 36.6,
+        "w": 26.6,
+        "h": 6.38,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202562339-12lx",
+        "x": 84.84,
+        "y": 14.15,
+        "w": 9.66,
+        "h": 13.26,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202563590-zgx5",
+        "x": 39.36,
+        "y": 62.61,
+        "w": 21.45,
+        "h": 13.64,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202564706-ao10",
+        "x": 22.87,
+        "y": 55.98,
+        "w": 11.97,
+        "h": 9.44,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202565640-ongp",
+        "x": 10.64,
+        "y": 78.17,
+        "w": 19.5,
+        "h": 11.86,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202568155-iax6",
+        "x": 71.99,
+        "y": 80.72,
+        "w": 10.55,
+        "h": 10.58,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202569523-xvkk",
+        "x": 93.35,
+        "y": 84.8,
+        "w": 6.65,
+        "h": 10.46,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201478005-51-94h0",
+    "order": 51,
+    "title": "Cochlea",
+    "image": "images/slide_52.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202604157-g0wd",
+        "x": 5.67,
+        "y": 68.18,
+        "w": 21.45,
+        "h": 6.51,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202605340-3rnc",
+        "x": 6.21,
+        "y": 76,
+        "w": 20.92,
+        "h": 4.92,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202606507-qfq2",
+        "x": 7.18,
+        "y": 81.36,
+        "w": 21.28,
+        "h": 4.92,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202607624-9ch8",
+        "x": 2.13,
+        "y": 88.6,
+        "w": 40.51,
+        "h": 9.99,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202608490-ebq1",
+        "x": 36.97,
+        "y": 74.55,
+        "w": 17.29,
+        "h": 9.99,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202609407-zkw4",
+        "x": 81.74,
+        "y": 62.68,
+        "w": 15.6,
+        "h": 8.54,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202610574-f9zk",
+        "x": 6.29,
+        "y": 47.92,
+        "w": 18.44,
+        "h": 7.82,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  },
+  {
+    "id": "slide-1798201478007-52-5xhl",
+    "order": 52,
+    "title": "Organ of corti",
+    "image": "images/slide_53.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": []
+  },
+  {
+    "id": "slide-1798201478009-53-wlbx",
+    "order": 53,
+    "title": "Organ of corti",
+    "image": "images/slide_54.jpg",
+    "mastered": false,
+    "titleRevealed": false,
+    "titleMistake": false,
+    "boxes": [
+      {
+        "id": "box-1798202659041-yebm",
+        "x": 29.43,
+        "y": 15.8,
+        "w": 17.73,
+        "h": 13.27,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202660575-rsvl",
+        "x": 51.51,
+        "y": 29.07,
+        "w": 17.11,
+        "h": 13.16,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202662242-5dzx",
+        "x": 36.97,
+        "y": 81.28,
+        "w": 18.26,
+        "h": 6.91,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      },
+      {
+        "id": "box-1798202663275-pqbc",
+        "x": 58.69,
+        "y": 86.33,
+        "w": 14.45,
+        "h": 11.52,
+        "label": "",
+        "revealed": false,
+        "mistake": false
+      }
+    ]
+  }
+]

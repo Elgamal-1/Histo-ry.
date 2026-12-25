@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Histology Revision — Read-Only Study App</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070b14',
+              900: '#0d1424',
+              850: '#121b30',
+              800: '#18243e',
+              700: '#233354',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #070b14;
+      color: #f1f5f9;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1424;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #233354;
+      border-radius: 9999px;
+    }
+
+    /* Occlusion Box placed over the histology slide image */
+    .occlusion-box {
+      position: absolute;
+      border-radius: 0.4rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px 4px;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+      overflow: visible;
+    }
+
+    /* Hidden / Unrevealed Occlusion Boxes: 100% SOLID OPAQUE */
+    .occlusion-box.hidden-state:not(.mistake-box) {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      opacity: 1;
+      border: 2px solid #60a5fa;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.45);
+      color: #ffffff;
+    }
+    .occlusion-box.hidden-state:not(.mistake-box):hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      opacity: 1;
+    }
+
+    .occlusion-box.hidden-state.mistake-box {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      opacity: 1;
+      border: 2px solid #fca5a5;
+      box-shadow: 0 3px 14px rgba(220, 38, 38, 0.55);
+      color: #ffffff;
+    }
+
+    /* Revealed Occlusion Boxes: 100% TRANSPARENT, crisp thin border only */
+    .occlusion-box.revealed-state:not(.mistake-box) {
+      background: transparent;
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.28);
+      color: transparent;
+      backdrop-filter: none;
+    }
+
+    .occlusion-box.revealed-state.mistake-box {
+      background: transparent;
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.38);
+      color: transparent;
+      backdrop-filter: none;
+    }
+
+    /* Green flash animation for Voice Test match */
+    .occlusion-box.voice-match {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border: 2.5px solid #34d399 !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.9) !important;
+      transform: scale(1.04);
+      z-index: 30;
+    }
+
+    /* Top-right circular mistake toggle button on revealed boxes */
+    .mistake-toggle-btn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      z-index: 20;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .mistake-toggle-btn:hover {
+      transform: scale(1.12);
+    }
+    .mistake-toggle-btn.mark {
+      background: #1e293b;
+      color: #f87171;
+      border-color: #f87171;
+    }
+    .mistake-toggle-btn.clear {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #fecaca;
+    }
+
+    /* Covered Slide Name Box directly beneath each image */
+    .title-occlusion-box {
+      position: relative;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    /* Hidden Slide Name Box: 100% SOLID OPAQUE */
+    .title-occlusion-box.hidden-state:not(.mistake-box) {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      opacity: 1;
+      border: 2px solid #60a5fa;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      color: #ffffff;
+    }
+    .title-occlusion-box.hidden-state:not(.mistake-box):hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      opacity: 1;
+    }
+    .title-occlusion-box.hidden-state.mistake-box {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      opacity: 1;
+      border: 2px solid #fca5a5;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.5);
+      color: #ffffff;
+    }
+
+    /* Revealed Slide Name Box */
+    .title-occlusion-box.revealed-state:not(.mistake-box) {
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+      color: #ecfdf5;
+    }
+    .title-occlusion-box.revealed-state.mistake-box {
+      background: rgba(239, 68, 68, 0.16);
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.32);
+      color: #fef2f2;
+    }
+    .title-occlusion-box.voice-match {
+      background: rgba(16, 185, 129, 0.35) !important;
+      border: 2.5px solid #34d399 !important;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.75) !important;
+      transform: scale(1.015);
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+    .voice-listening {
+      animation: pulseRing 1.4s infinite;
+      border-color: #3b82f6 !important;
+      background-color: rgba(37, 99, 235, 0.25) !important;
+      color: #93c5fd !important;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinner {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim {
+      animation: slideUpFade 0.22s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Top Header (Strictly Read-Only — No Editor / Upload / Export Controls) -->
+  <header class="sticky top-0 z-40 bg-navy-900/90 backdrop-blur-md border-b border-navy-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-900/40 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">Histology Revision</h1>
+          <p class="text-[11px] text-slate-400 font-medium leading-tight">Interactive Image Occlusion • Study Mode</p>
+        </div>
+      </div>
+
+      <!-- Sound Mute/Unmute Toggle -->
+      <button id="muteBtn" type="button" title="Mute / Unmute Sound Effects" class="px-3 py-2 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+        <svg id="soundOnIcon" class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+        </svg>
+        <svg id="soundOffIcon" class="w-4 h-4 text-red-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
+        </svg>
+        <span id="muteBtnLabel" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col gap-4">
+
+    <!-- Loading State -->
+    <section id="loadingState" class="bg-navy-900 border border-navy-800 rounded-2xl p-10 sm:p-14 text-center shadow-xl flex flex-col items-center justify-center gap-4 mt-4">
+      <div class="w-12 h-12 rounded-full border-4 border-navy-700 border-t-blue-500 spinner"></div>
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-white">Loading Histology Slides...</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Fetching <code class="text-blue-300">./data.json</code> and preparing your study deck.</p>
+      </div>
+    </section>
+
+    <!-- Error State (Missing data.json / file:// protocol) -->
+    <section id="errorState" class="hidden bg-navy-900 border border-red-500/40 rounded-2xl p-6 sm:p-10 text-center shadow-xl flex flex-col items-center justify-center gap-4 mt-4">
+      <div class="w-14 h-14 rounded-2xl bg-red-600/15 border border-red-500/35 flex items-center justify-center">
+        <svg class="w-7 h-7 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        </svg>
+      </div>
+      <div class="max-w-lg">
+        <h2 class="text-lg font-extrabold text-white mb-2">Could Not Load <code>data.json</code></h2>
+        <p id="errorDetail" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+          Make sure <strong>index.html</strong>, <strong>data.json</strong>, and the <strong>images/</strong> folder are uploaded together in the same directory on <strong>GitHub Pages</strong> or a local web server.
+        </p>
+        <p class="text-[11px] text-slate-400">
+          Note: Modern browsers block <code>fetch('./data.json')</code> when opening HTML directly via <code>file://</code>.
+        </p>
+      </div>
+      <button id="retryLoadBtn" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg transition active:scale-[0.98]">
+        Retry Loading
+      </button>
+    </section>
+
+    <!-- Study Mode View -->
+    <section id="studyView" class="hidden flex flex-col gap-3.5">
+
+      <!-- Status, Progress Bar, Order & Filter Controls -->
+      <div class="bg-navy-900 border border-navy-800 rounded-2xl p-3 sm:p-4 shadow-lg flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="slideCounter" class="font-bold text-white">Slide 1 of 1</span>
+            <span id="shuffledBadge" class="hidden px-2 py-0.5 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-300 text-[11px] font-bold">(Shuffled)</span>
+            <span id="slideMistakeBadge" class="hidden px-2 py-0.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-[11px] font-bold">0 mistakes</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="totalMistakesText" class="text-red-400 font-bold text-xs">Total Mistakes: 0</span>
+            <span id="masteredPercent" class="text-emerald-400 font-bold text-xs">0% mastered</span>
+          </div>
+        </div>
+
+        <!-- Mastered Progress Bar -->
+        <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden border border-navy-800">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <!-- Order & Mistake Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="shuffleBtn" type="button" title="Randomly shuffle slide order" class="px-3 py-1.5 rounded-xl border border-navy-700 bg-navy-850 hover:bg-navy-800 text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+              </svg>
+              Shuffle
+            </button>
+            <button id="resetOrderBtn" type="button" title="Restore original slide order" class="px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-600/15 text-emerald-300 text-xs font-bold transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+              </svg>
+              Original Order
+            </button>
+          </div>
+          <button id="filterMistakesBtn" type="button" class="px-3 py-1.5 rounded-xl border border-navy-700 bg-navy-850 hover:bg-navy-800 text-slate-300 text-xs font-bold transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>
+            <span id="filterMistakesLabel">Mistakes Only (0)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Mistakes Filter Banner -->
+      <div id="noMistakesBanner" class="hidden bg-navy-900 border border-emerald-500/30 rounded-2xl p-8 text-center">
+        <p class="text-emerald-400 font-bold text-base mb-1">Zero mistakes marked!</p>
+        <p class="text-slate-400 text-xs mb-4">You haven't marked any occlusion boxes or slide names as mistakes yet.</p>
+        <button id="clearFilterBtn" type="button" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold transition">
+          Show All Slides
+        </button>
+      </div>
+
+      <!-- Slide Display & Occlusion Card -->
+      <div id="studyCardWrap" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between px-1 gap-2">
+          <p class="text-xs text-slate-400">
+            Tap any blue box to reveal • Tap <span class="text-red-400 font-bold">×</span> on a revealed box to mark it <span class="text-red-400 font-bold">RED</span>
+          </p>
+          <span class="text-[11px] text-slate-500 hidden sm:inline">Your progress saves privately in this browser</span>
+        </div>
+
+        <!-- Exact Original Aspect Ratio Image Container + Covered Slide Name Box -->
+        <div class="bg-navy-900 border border-navy-800 rounded-2xl p-2 sm:p-3 shadow-xl flex flex-col gap-3">
+          <div id="slideStage" class="relative w-full overflow-hidden rounded-lg bg-black/50 select-none mx-auto">
+            <img id="slideImage" src="" alt="Histology Slide" class="w-full h-auto block pointer-events-none select-none" />
+            <div id="boxesLayer" class="absolute inset-0"></div>
+          </div>
+
+          <!-- Covered Slide Name Box directly beneath each slide image -->
+          <div id="slideTitleBox" class="title-occlusion-box hidden-state px-4 py-3 flex items-center justify-center gap-2.5 text-center">
+            <span id="slideTitleBoxIcon" class="w-6 h-6 rounded-full border border-white/85 flex items-center justify-center text-xs font-extrabold shrink-0">?</span>
+            <span id="slideTitleBoxText" class="text-sm sm:text-base font-bold tracking-wide">Tap to reveal slide name</span>
+            <button type="button" id="titleMistakeToggleBtn" class="hidden ml-auto px-2.5 py-1 rounded-lg text-xs font-bold border transition shrink-0" title="Mark slide name as mistake">× Mistake</button>
+          </div>
+        </div>
+
+        <!-- Voice Test Bar (Web Speech API, en-US) -->
+        <div class="bg-navy-900 border border-navy-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="voiceBtn" type="button" class="px-4 py-2.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+              </svg>
+              <span id="voiceBtnText">Voice Test</span>
+            </button>
+            <p id="voiceStatus" class="text-xs text-slate-400 truncate">Say a label or the slide name out loud (en-US)</p>
+          </div>
+        </div>
+
+        <!-- Main Study Action Buttons -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <button id="showAllBtn" type="button" class="py-3 px-4 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 active:scale-[0.98]">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            Show All
+          </button>
+
+          <button id="hideAllBtn" type="button" class="py-3 px-4 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 active:scale-[0.98]">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            Hide All
+          </button>
+
+          <button id="masteredBtn" type="button" class="col-span-2 sm:col-span-1 py-3 px-4 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 font-bold text-sm transition flex items-center justify-center gap-2 active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="masteredBtnText">Mark Mastered</span>
+          </button>
+
+          <button id="backBtn" type="button" class="py-3 px-4 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-white font-bold text-sm transition active:scale-[0.98]">
+            ← Back
+          </button>
+
+          <button id="nextBtn" type="button" class="py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-900/35 transition active:scale-[0.98]">
+            Next →
+          </button>
+
+          <button id="resetSlideBtn" type="button" class="col-span-2 sm:col-span-1 py-3 px-4 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-300 font-bold text-sm transition flex items-center justify-center gap-2 active:scale-[0.98]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset Slide
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-2xl border toast-anim pointer-events-none"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ===================== CONSTANTS & STATE =====================
+      const DATA_URL = './data.json';
+      const PROGRESS_STORAGE_KEY = 'histology_revision_user_progress_v1';
+      const MUTE_STORAGE_KEY = 'histology_revision_muted_v1';
+
+      let slides = [];
+      let isShuffled = false;
+      let shuffledOrderIds = [];
+      let filterMistakesOnly = false;
+      let currentIndex = 0;
+
+      // Personal per-visitor progress persisted in localStorage
+      // Structure: { masteredIds: [], boxMistakes: { [slideId]: { [boxKey]: true } }, titleMistakes: { [slideId]: true } }
+      let userProgress = {
+        masteredIds: [],
+        boxMistakes: {},
+        titleMistakes: {}
+      };
+
+      // Audio state
+      let audioCtx = null;
+      let isMuted = localStorage.getItem(MUTE_STORAGE_KEY) === 'true';
+      let toastTimer = null;
+
+      // ===================== WEB AUDIO API SOUND EFFECTS =====================
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      const SFX = {
+        popReveal() {
+          if (isMuted) return;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        },
+        clickHide() {
+          if (isMuted) return;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.07);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        },
+        chime() {
+          if (isMuted) return;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.001, now + i * 0.07);
+            gain.gain.linearRampToValueAtTime(0.08, now + i * 0.07 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.3);
+          });
+        },
+        buzz() {
+          if (isMuted) return;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.16);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        },
+        swoosh() {
+          if (isMuted) return;
+          const ctx = ensureAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+      };
+
+      // ===================== HELPERS & PERSISTENCE =====================
+      function showToast(msg, type = 'info') {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        if (type === 'success') {
+          el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-2xl border toast-anim pointer-events-none bg-emerald-950/95 border-emerald-500/60 text-emerald-200';
+        } else if (type === 'error') {
+          el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-2xl border toast-anim pointer-events-none bg-red-950/95 border-red-500/60 text-red-200';
+        } else {
+          el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-2xl border toast-anim pointer-events-none bg-navy-900/95 border-blue-500/50 text-blue-100';
+        }
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      function loadUserProgress() {
+        try {
+          const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          userProgress = {
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            boxMistakes: parsed.boxMistakes && typeof parsed.boxMistakes === 'object' ? parsed.boxMistakes : {},
+            titleMistakes: parsed.titleMistakes && typeof parsed.titleMistakes === 'object' ? parsed.titleMistakes : {}
+          };
+        } catch (err) {
+          console.warn('Could not load saved progress:', err);
+        }
+      }
+
+      function saveUserProgress() {
+        try {
+          const masteredIds = slides.filter(s => s.mastered).map(s => s.id);
+          const boxMistakes = {};
+          const titleMistakes = {};
+
+          slides.forEach(slide => {
+            const slideBoxMap = {};
+            slide.boxes.forEach((b, idx) => {
+              if (b.mistake) {
+                const key = b.id || String(idx);
+                slideBoxMap[key] = true;
+              }
+            });
+            if (Object.keys(slideBoxMap).length > 0) {
+              boxMistakes[slide.id] = slideBoxMap;
+            }
+            if (slide.titleMistake) {
+              titleMistakes[slide.id] = true;
+            }
+          });
+
+          userProgress = { masteredIds, boxMistakes, titleMistakes };
+          localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(userProgress));
+        } catch (err) {
+          console.warn('Could not save user progress:', err);
+        }
+      }
+
+      function applyUserProgressToSlides(rawSlides) {
+        const masteredSet = new Set(userProgress.masteredIds || []);
+        return rawSlides.map((s, idx) => {
+          const slideId = String(s.id || `slide_${idx + 1}`);
+          const savedBoxMistakes = (userProgress.boxMistakes && userProgress.boxMistakes[slideId]) || {};
+          const savedTitleMistake = Boolean(userProgress.titleMistakes && userProgress.titleMistakes[slideId]);
+          const imageSrc = s.imagePath || s.image || `images/slide_${idx + 1}.jpg`;
+
+          const boxes = Array.isArray(s.boxes)
+            ? s.boxes.map((b, bIdx) => {
+                const boxId = String(b.id || `box_${bIdx}`);
+                const hasPersonalMistake = Boolean(savedBoxMistakes[boxId] || savedBoxMistakes[String(bIdx)]);
+                return {
+                  id: boxId,
+                  x: Number(b.x) || 0,
+                  y: Number(b.y) || 0,
+                  w: Number(b.w) || 10,
+                  h: Number(b.h) || 10,
+                  label: typeof b.label === 'string' ? b.label : '',
+                  revealed: false, // Always start hidden for each study session
+                  mistake: hasPersonalMistake
+                };
+              })
+            : [];
+
+          return {
+            id: slideId,
+            title: typeof s.title === 'string' ? s.title : (typeof s.slideName === 'string' ? s.slideName : ''),
+            image: imageSrc,
+            mastered: masteredSet.has(slideId),
+            titleRevealed: false,
+            titleMistake: savedTitleMistake,
+            boxes
+          };
+        });
+      }
+
+      function updateMuteUI() {
+        document.getElementById('soundOnIcon').classList.toggle('hidden', isMuted);
+        document.getElementById('soundOffIcon').classList.toggle('hidden', !isMuted);
+        document.getElementById('muteBtnLabel').textContent = isMuted ? 'Muted' : 'Sound On';
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function getOrderedSlides() {
+        if (!isShuffled || shuffledOrderIds.length === 0) return slides;
+        const map = new Map(slides.map(s => [s.id, s]));
+        const ordered = [];
+        shuffledOrderIds.forEach(id => {
+          if (map.has(id)) {
+            ordered.push(map.get(id));
+            map.delete(id);
+          }
+        });
+        map.forEach(s => ordered.push(s));
+        return ordered;
+      }
+
+      function getFilteredSlides() {
+        const ordered = getOrderedSlides();
+        if (!filterMistakesOnly) return ordered;
+        return ordered.filter(s => s.titleMistake || s.boxes.some(b => b.mistake));
+      }
+
+      function countTotalMistakes() {
+        return slides.reduce(
+          (sum, s) => sum + s.boxes.filter(b => b.mistake).length + (s.titleMistake ? 1 : 0),
+          0
+        );
+      }
+
+      function countMistakeSlides() {
+        return slides.filter(s => s.titleMistake || s.boxes.some(b => b.mistake)).length;
+      }
+
+      // ===================== FETCH DATA.JSON =====================
+      async function fetchSlides() {
+        const loadingState = document.getElementById('loadingState');
+        const errorState = document.getElementById('errorState');
+        const studyView = document.getElementById('studyView');
+        const errorDetail = document.getElementById('errorDetail');
+
+        loadingState.classList.remove('hidden');
+        errorState.classList.add('hidden');
+        studyView.classList.add('hidden');
+
+        try {
+          const res = await fetch(DATA_URL, { cache: 'no-cache' });
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status} — Could not find ./data.json`);
+          }
+          const rawData = await res.json();
+          if (!Array.isArray(rawData) || rawData.length === 0) {
+            throw new Error('data.json was loaded, but it contains no slides.');
+          }
+
+          loadUserProgress();
+          slides = applyUserProgressToSlides(rawData);
+          currentIndex = 0;
+
+          loadingState.classList.add('hidden');
+          studyView.classList.remove('hidden');
+          renderStudy();
+        } catch (err) {
+          console.error('Failed to fetch data.json:', err);
+          loadingState.classList.add('hidden');
+          errorState.classList.remove('hidden');
+          errorDetail.textContent = `${err.message}. Please host index.html, data.json, and the images/ folder together on GitHub Pages or a local web server.`;
+        }
+      }
+
+      // ===================== RENDER STUDY MODE =====================
+      function updateOrderButtonsUI() {
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const resetOrderBtn = document.getElementById('resetOrderBtn');
+        if (isShuffled) {
+          shuffleBtn.className = 'px-3 py-1.5 rounded-xl border border-blue-500 bg-blue-600/25 text-blue-200 text-xs font-bold transition flex items-center gap-1.5 shadow';
+          resetOrderBtn.className = 'px-3 py-1.5 rounded-xl border border-navy-700 bg-navy-850 hover:bg-navy-800 text-slate-200 text-xs font-bold transition flex items-center gap-1.5';
+        } else {
+          shuffleBtn.className = 'px-3 py-1.5 rounded-xl border border-navy-700 bg-navy-850 hover:bg-navy-800 text-slate-200 text-xs font-bold transition flex items-center gap-1.5';
+          resetOrderBtn.className = 'px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-600/15 text-emerald-300 text-xs font-bold transition flex items-center gap-1.5';
+        }
+      }
+
+      function renderStudy() {
+        const list = getFilteredSlides();
+        const totalMistakes = countTotalMistakes();
+        const mistakeSlidesCount = countMistakeSlides();
+
+        document.getElementById('totalMistakesText').textContent = `Total Mistakes: ${totalMistakes}`;
+        document.getElementById('filterMistakesLabel').textContent = `Mistakes Only (${mistakeSlidesCount})`;
+
+        const filterBtn = document.getElementById('filterMistakesBtn');
+        if (filterMistakesOnly) {
+          filterBtn.className = 'px-3 py-1.5 rounded-xl border border-red-500 bg-red-600/25 text-red-200 text-xs font-bold transition flex items-center gap-1.5';
+        } else {
+          filterBtn.className = 'px-3 py-1.5 rounded-xl border border-navy-700 bg-navy-850 hover:bg-navy-800 text-slate-300 text-xs font-bold transition flex items-center gap-1.5';
+        }
+
+        updateOrderButtonsUI();
+        document.getElementById('shuffledBadge').classList.toggle('hidden', !isShuffled);
+
+        if (list.length === 0) {
+          document.getElementById('noMistakesBanner').classList.remove('hidden');
+          document.getElementById('studyCardWrap').classList.add('hidden');
+          document.getElementById('slideCounter').textContent = '0 slides';
+          document.getElementById('slideMistakeBadge').classList.add('hidden');
+          return;
+        }
+
+        document.getElementById('noMistakesBanner').classList.add('hidden');
+        document.getElementById('studyCardWrap').classList.remove('hidden');
+
+        if (currentIndex >= list.length) currentIndex = list.length - 1;
+        if (currentIndex < 0) currentIndex = 0;
+
+        const slide = list[currentIndex];
+        const total = list.length;
+        const masteredCount = slides.filter(s => s.mastered).length;
+        const pct = slides.length ? Math.round((masteredCount / slides.length) * 100) : 0;
+        const slideMistakes = slide.boxes.filter(b => b.mistake).length + (slide.titleMistake ? 1 : 0);
+
+        document.getElementById('slideCounter').textContent = `Slide ${currentIndex + 1} of ${total}`;
+        document.getElementById('masteredPercent').textContent = `${pct}% mastered`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+
+        const mistakeBadge = document.getElementById('slideMistakeBadge');
+        if (slideMistakes > 0) {
+          mistakeBadge.textContent = `${slideMistakes} ${slideMistakes === 1 ? 'mistake' : 'mistakes'}`;
+          mistakeBadge.classList.remove('hidden');
+        } else {
+          mistakeBadge.classList.add('hidden');
+        }
+
+        // Exact natural image display (no cropping or distortion)
+        const slideImg = document.getElementById('slideImage');
+        if (slideImg.getAttribute('src') !== slide.image) {
+          slideImg.src = slide.image;
+        }
+
+        // Covered Slide Name Box directly beneath the image
+        const titleBox = document.getElementById('slideTitleBox');
+        const titleBoxIcon = document.getElementById('slideTitleBoxIcon');
+        const titleBoxText = document.getElementById('slideTitleBoxText');
+        const titleMistakeBtn = document.getElementById('titleMistakeToggleBtn');
+
+        titleBox.className = `title-occlusion-box ${slide.titleRevealed ? 'revealed-state' : 'hidden-state'} ${slide.titleMistake ? 'mistake-box' : ''} px-4 py-3 flex items-center justify-center gap-2.5 text-center`;
+        if (slide.titleRevealed) {
+          titleBoxIcon.classList.add('hidden');
+          titleBoxText.textContent = slide.title && slide.title.trim() ? slide.title : '(No slide name)';
+          titleMistakeBtn.classList.remove('hidden');
+          titleMistakeBtn.textContent = slide.titleMistake ? 'Marked Mistake' : '× Mistake';
+          titleMistakeBtn.className = `ml-auto px-2.5 py-1 rounded-lg text-xs font-bold border transition shrink-0 ${
+            slide.titleMistake
+              ? 'bg-red-600 text-white border-red-200'
+              : 'bg-navy-900/90 text-red-400 border-red-500/60 hover:bg-red-950/60'
+          }`;
+        } else {
+          titleBoxIcon.classList.remove('hidden');
+          titleBoxIcon.textContent = slide.titleMistake ? '!' : '?';
+          titleBoxText.textContent = 'Tap to reveal slide name';
+          titleMistakeBtn.classList.add('hidden');
+        }
+
+        // Render Occlusion Boxes
+        const layer = document.getElementById('boxesLayer');
+        layer.innerHTML = '';
+
+        slide.boxes.forEach(box => {
+          const el = document.createElement('div');
+          el.dataset.boxId = box.id;
+          el.className = `occlusion-box ${box.revealed ? 'revealed-state' : 'hidden-state'} ${box.mistake ? 'mistake-box' : ''}`;
+          el.style.left = `${box.x}%`;
+          el.style.top = `${box.y}%`;
+          el.style.width = `${box.w}%`;
+          el.style.height = `${box.h}%`;
+
+          if (box.revealed) {
+            // Completely transparent with NO label text — only the top-right circular '×' mistake button
+            const mBtn = document.createElement('button');
+            mBtn.type = 'button';
+            mBtn.className = `mistake-toggle-btn ${box.mistake ? 'clear' : 'mark'}`;
+            mBtn.title = box.mistake ? 'Clear mistake mark' : 'Mark as mistake (Red)';
+            mBtn.textContent = '×';
+            mBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              box.mistake = !box.mistake;
+              saveUserProgress();
+              if (box.mistake) {
+                SFX.buzz();
+                showToast('Marked as mistake (stays red)', 'error');
+              } else {
+                SFX.chime();
+                showToast('Mistake mark cleared', 'success');
+              }
+              renderStudy();
+            });
+            el.appendChild(mBtn);
+          } else {
+            const qSpan = document.createElement('span');
+            qSpan.className = 'font-extrabold text-xs sm:text-sm pointer-events-none';
+            qSpan.textContent = box.mistake ? '!' : '?';
+            el.appendChild(qSpan);
+          }
+
+          el.addEventListener('click', () => {
+            box.revealed = !box.revealed;
+            if (box.revealed) SFX.popReveal();
+            else SFX.clickHide();
+            renderStudy();
+          });
+
+          layer.appendChild(el);
+        });
+
+        // Mastered button state
+        const masteredBtn = document.getElementById('masteredBtn');
+        const masteredBtnText = document.getElementById('masteredBtnText');
+        if (slide.mastered) {
+          masteredBtn.className = 'col-span-2 sm:col-span-1 py-3 px-4 rounded-xl bg-emerald-600/20 border border-emerald-500 text-emerald-300 font-bold text-sm transition flex items-center justify-center gap-2 active:scale-[0.98]';
+          masteredBtnText.textContent = 'Unmark Mastered';
+        } else {
+          masteredBtn.className = 'col-span-2 sm:col-span-1 py-3 px-4 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-slate-200 font-bold text-sm transition flex items-center justify-center gap-2 active:scale-[0.98]';
+          masteredBtnText.textContent = 'Mark Mastered';
+        }
+
+        // Back / Next button states
+        const backBtn = document.getElementById('backBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        backBtn.disabled = currentIndex === 0;
+        backBtn.classList.toggle('opacity-40', currentIndex === 0);
+        nextBtn.disabled = currentIndex === total - 1;
+        nextBtn.classList.toggle('opacity-40', currentIndex === total - 1);
+      }
+
+      // ===================== VOICE TEST (Web Speech API, en-US) =====================
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isListening = false;
+
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 5;
+
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById('voiceBtn').classList.add('voice-listening');
+          document.getElementById('voiceBtnText').textContent = 'Listening...';
+          document.getElementById('voiceStatus').textContent = 'Speak a label or the slide name...';
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          document.getElementById('voiceBtn').classList.remove('voice-listening');
+          document.getElementById('voiceBtnText').textContent = 'Voice Test';
+        };
+
+        recognition.onerror = (event) => {
+          document.getElementById('voiceStatus').textContent = `Voice error: ${event.error}`;
+        };
+
+        recognition.onresult = (event) => {
+          const transcripts = Array.from(event.results[0]).map(r => r.transcript.toLowerCase().trim());
+          const slide = getFilteredSlides()[currentIndex];
+          if (!slide) return;
+
+          // Match covered Slide Name first
+          const slideTitle = (slide.title || '').toLowerCase().trim();
+          const titleHit = slideTitle && !slide.titleRevealed &&
+            transcripts.some(t => t.includes(slideTitle) || (slideTitle.includes(t) && t.length >= 4));
+
+          if (titleHit) {
+            slide.titleRevealed = true;
+            renderStudy();
+            SFX.chime();
+            const titleEl = document.getElementById('slideTitleBox');
+            titleEl.classList.add('voice-match');
+            setTimeout(() => titleEl.classList.remove('voice-match'), 900);
+            document.getElementById('voiceStatus').textContent = `Matched slide name: ${slide.title}`;
+            showToast(`Correct: ${slide.title}`, 'success');
+            return;
+          }
+
+          // Match occlusion box labels
+          let matchedBox = null;
+          for (const box of slide.boxes) {
+            if (box.revealed || !box.label || !box.label.trim()) continue;
+            const label = box.label.toLowerCase().trim();
+            const hit = transcripts.some(t => t.includes(label) || (label.includes(t) && t.length >= 3));
+            if (hit) {
+              matchedBox = box;
+              break;
+            }
+          }
+
+          if (matchedBox) {
+            matchedBox.revealed = true;
+            renderStudy();
+            SFX.chime();
+            const boxEl = document.querySelector(`[data-box-id="${matchedBox.id}"]`);
+            if (boxEl) {
+              boxEl.classList.add('voice-match');
+              setTimeout(() => boxEl.classList.remove('voice-match'), 900);
+            }
+            document.getElementById('voiceStatus').textContent = `Matched: ${matchedBox.label}`;
+            showToast(`Correct: ${matchedBox.label}`, 'success');
+          } else {
+            SFX.buzz();
+            document.getElementById('voiceStatus').textContent = `Heard "${transcripts[0]}" — no match found.`;
+          }
+        };
+      }
+
+      // ===================== EVENT LISTENERS =====================
+      document.getElementById('muteBtn').addEventListener('click', () => {
+        isMuted = !isMuted;
+        localStorage.setItem(MUTE_STORAGE_KEY, String(isMuted));
+        updateMuteUI();
+        if (!isMuted) SFX.popReveal();
+      });
+
+      document.getElementById('retryLoadBtn').addEventListener('click', () => {
+        fetchSlides();
+      });
+
+      document.getElementById('showAllBtn').addEventListener('click', () => {
+        const slide = getFilteredSlides()[currentIndex];
+        if (!slide) return;
+        slide.boxes.forEach(b => b.revealed = true);
+        slide.titleRevealed = true;
+        SFX.swoosh();
+        renderStudy();
+      });
+
+      document.getElementById('hideAllBtn').addEventListener('click', () => {
+        const slide = getFilteredSlides()[currentIndex];
+        if (!slide) return;
+        slide.boxes.forEach(b => b.revealed = false);
+        slide.titleRevealed = false;
+        SFX.swoosh();
+        renderStudy();
+      });
+
+      document.getElementById('backBtn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          SFX.clickHide();
+          renderStudy();
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        const list = getFilteredSlides();
+        if (currentIndex < list.length - 1) {
+          currentIndex++;
+          SFX.popReveal();
+          renderStudy();
+        }
+      });
+
+      document.getElementById('masteredBtn').addEventListener('click', () => {
+        const slide = getFilteredSlides()[currentIndex];
+        if (!slide) return;
+        slide.mastered = !slide.mastered;
+        saveUserProgress();
+        if (slide.mastered) {
+          SFX.chime();
+          showToast('Slide marked as mastered!', 'success');
+        } else {
+          SFX.clickHide();
+          showToast('Mastered mark removed', 'info');
+        }
+        renderStudy();
+      });
+
+      document.getElementById('resetSlideBtn').addEventListener('click', () => {
+        const slide = getFilteredSlides()[currentIndex];
+        if (!slide) return;
+        slide.boxes.forEach(b => b.revealed = false);
+        slide.titleRevealed = false;
+        slide.mastered = false;
+        saveUserProgress();
+        SFX.swoosh();
+        renderStudy();
+        showToast('Slide reset (red mistake marks preserved)', 'info');
+      });
+
+      document.getElementById('shuffleBtn').addEventListener('click', () => {
+        if (slides.length <= 1) {
+          showToast('Need at least 2 slides to shuffle', 'info');
+          return;
+        }
+        isShuffled = true;
+        shuffledOrderIds = shuffleArray(slides.map(s => s.id));
+        currentIndex = 0;
+        SFX.swoosh();
+        renderStudy();
+        showToast('Slides shuffled randomly', 'success');
+      });
+
+      document.getElementById('resetOrderBtn').addEventListener('click', () => {
+        if (!isShuffled) {
+          showToast('Already in original order', 'info');
+          return;
+        }
+        isShuffled = false;
+        shuffledOrderIds = [];
+        currentIndex = 0;
+        SFX.swoosh();
+        renderStudy();
+        showToast('Restored original order', 'success');
+      });
+
+      document.getElementById('filterMistakesBtn').addEventListener('click', () => {
+        filterMistakesOnly = !filterMistakesOnly;
+        currentIndex = 0;
+        SFX.clickHide();
+        renderStudy();
+      });
+
+      document.getElementById('clearFilterBtn').addEventListener('click', () => {
+        filterMistakesOnly = false;
+        currentIndex = 0;
+        renderStudy();
+      });
+
+      document.getElementById('slideTitleBox').addEventListener('click', (e) => {
+        if (e.target.closest('#titleMistakeToggleBtn')) return;
+        const slide = getFilteredSlides()[currentIndex];
+        if (!slide) return;
+        slide.titleRevealed = !slide.titleRevealed;
+        if (slide.titleRevealed) SFX.popReveal();
+        else SFX.clickHide();
+        renderStudy();
+      });
+
+      document.getElementById('titleMistakeToggleBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const slide = getFilteredSlides()[currentIndex];
+        if (!slide) return;
+        slide.titleMistake = !slide.titleMistake;
+        saveUserProgress();
+        if (slide.titleMistake) {
+          SFX.buzz();
+          showToast('Slide name marked as mistake (Red)', 'error');
+        } else {
+          SFX.chime();
+          showToast('Slide name mistake cleared', 'success');
+        }
+        renderStudy();
+      });
+
+      document.getElementById('voiceBtn').addEventListener('click', () => {
+        if (!recognition) {
+          showToast('Voice recognition is not supported in this browser.', 'error');
+          return;
+        }
+        if (isListening) {
+          recognition.stop();
+        } else {
+          try {
+            recognition.start();
+          } catch (err) {
+            console.warn(err);
+          }
+        }
+      });
+
+      // Keyboard arrow navigation (convenient on desktop/iPad keyboards)
+      document.addEventListener('keydown', (e) => {
+        if (document.getElementById('studyView').classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') {
+          const list = getFilteredSlides();
+          if (currentIndex < list.length - 1) {
+            currentIndex++;
+            SFX.popReveal();
+            renderStudy();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (currentIndex > 0) {
+            currentIndex--;
+            SFX.clickHide();
+            renderStudy();
+          }
+        }
+      });
+
+      // ===================== INITIALIZE =====================
+      updateMuteUI();
+      fetchSlides();
+    });
+  </script>
+</body>
+</html>
